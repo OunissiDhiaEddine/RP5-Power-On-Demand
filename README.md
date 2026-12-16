@@ -175,8 +175,11 @@ Please open an issue with your firmware version.
 ./gradlew assembleRelease
 ```
 
-The APK is written to `app/build/outputs/apk/release/`. GitHub Actions builds every push to `main`; pushing a tag
-like `v1.0.0` attaches `RP5-POD.apk` to a GitHub Release automatically.
+The APK is written to `app/build/outputs/apk/release/`. GitHub Actions builds every push to `main`.
+
+**Releasing:** bump `versionCode` and `versionName` in `app/build.gradle` and push to `main`. If there's no
+Release for that version yet, Actions tags the commit `v<versionName>` and publishes a GitHub Release with
+`RP5-POD.apk` attached.
 
 The signing key in `signing/` is **public on purpose**, so any build of this repo can update an existing install
 without uninstalling it (and losing your profiles). If you fork this and distribute your own builds, use your own
