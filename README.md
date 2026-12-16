@@ -26,6 +26,8 @@ or go back to it, its profile is applied. Apps without a profile change nothing:
 
 ## Features
 
+- **Starts with the system.** Set it up once; after every shutdown or reboot it's running again on its own.
+  You never need to open the app.
 - **Per-app profiles**: performance mode, fan mode, custom fan speed, CPU max clock per cluster, GPU max clock.
 - **Apps without a profile are left alone.** No changes, the last profile stays.
   An optional *Default profile* exists if you ever want one, but it's **off** by default.
@@ -139,9 +141,15 @@ fan_speed          custom fan speed (Retroid's max = 35000)
 | --- | --- |
 | Accessibility service | Only to learn which app is in front. It subscribes to *window state changed* events only, with `canRetrieveWindowContent="false"`, so it can't read anything on screen. |
 | List installed apps | So the app picker can show your apps. |
+| Run at startup | Boot safety net that makes sure the app watcher is still on (see FAQ). |
 | Internet | **Not requested.** Nothing leaves the device. |
 
 ## FAQ
+
+**Do I have to open the app after a reboot?**
+No. Android starts the app watcher by itself at every boot. As a safety net, RP5 POD also checks at startup
+that the watcher is still on, and switches it back on if Android dropped it (for example after a crash).
+It never overrides you turning it off yourself.
 
 **Will it fight me when I change things in the dropdown?**
 No. Profiles apply only when the app in front changes. A manual change stays until you switch apps.

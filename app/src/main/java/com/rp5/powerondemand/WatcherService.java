@@ -40,6 +40,7 @@ public class WatcherService extends AccessibilityService {
     protected void onServiceConnected() {
         running = true;
         applier = Applier.get(this);
+        Watcher.setWanted(this, true); // remembered so the boot safety net can bring it back
     }
 
     @Override
@@ -81,14 +82,25 @@ public class WatcherService extends AccessibilityService {
 
     @Override
     public boolean onUnbind(Intent intent) {
-        running = false;
+        stopped("unbind");
         if (applier != null) applier.release();
         return super.onUnbind(intent);
     }
 
     @Override
     public void onDestroy() {
-        running = false;
+        stopped("destroy");
         super.onDestroy();
+    }
+
+    /**
+     * The system only stops the watcher this way when it was switched off (a shutdown just ends the
+     * process). If it's no longer enabled, remember that, so the boot safety net won't bring it back.
+     */
+    private void stopped(String how) {
+        running = false;
+        boolean stillEnabled = Watcher.enabledInSettings(this);
+        if (!stillEnabled) Watcher.setWanted(this, false);
+        android.util.Log.i("PowerOnDemand", "watcher " + how + ", still enabled=" + stillEnabled);
     }
 }

@@ -14,7 +14,6 @@ import android.widget.Toast;
 import java.util.Map;
 
 public class MainActivity extends Activity {
-    private static final String SERVICE = "com.rp5.powerondemand/com.rp5.powerondemand.WatcherService";
     private LinearLayout root;
 
     @Override
@@ -46,14 +45,15 @@ public class MainActivity extends Activity {
         left.addView(Ui.header(this, "Status"));
         left.addView(statusLine(pserver, pserver ? "Retroid system helper found"
                 : "Retroid system helper (PServer) not found: this firmware can't be controlled"));
-        left.addView(statusLine(watcher, watcher ? "App watcher is on" : "App watcher is off"));
+        left.addView(statusLine(watcher, watcher ? "App watcher is on · starts with the system" : "App watcher is off"));
         if (!watcher) {
             if (pserver) {
                 left.addView(Ui.button(this, "Turn on app watcher (one tap)", v -> enableWatcher()), Ui.spaced(this));
             }
             left.addView(Ui.button(this, "Open Accessibility settings", v ->
                     startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), Ui.spaced(this));
-            left.addView(Ui.hint(this, "Manual way: Accessibility → Downloaded apps → " + getString(R.string.a11y_label)
+            left.addView(Ui.hint(this, "Turn it on once: it starts by itself with the system after that, no need to open this app. "
+                    + "Manual way: Accessibility → Downloaded apps → " + getString(R.string.a11y_label)
                     + ". If Android says it's a restricted setting: App info → ⋮ → Allow restricted settings."));
         }
 
@@ -108,12 +108,7 @@ public class MainActivity extends Activity {
     /** Adds our service to the enabled accessibility services through PServer (keeps the others). */
     private void enableWatcher() {
         new Thread(() -> {
-            String cur = PServer.exec("settings get secure enabled_accessibility_services");
-            String list = cur == null || cur.isEmpty() || "null".equals(cur) ? "" : Sys.firstLine(cur);
-            if (!(":" + list + ":").contains(":" + SERVICE + ":")) list = list.isEmpty() ? SERVICE : list + ":" + SERVICE;
-            String cmd = "settings put secure enabled_accessibility_services '" + list
-                    + "';settings put secure accessibility_enabled 1";
-            boolean ok = cmd.length() <= 240 && !list.contains("'") && PServer.exec(cmd) != null;
+            boolean ok = Watcher.enable();
             runOnUiThread(() -> {
                 if (!ok) {
                     Toast.makeText(this, "Couldn't switch it on automatically, please use Accessibility settings",
