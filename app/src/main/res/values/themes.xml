@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material">
+        <item name="android:colorAccent">#FFFF8A3D</item>
+        <item name="android:colorPrimary">#FF1C1C22</item>
+        <item name="android:colorPrimaryDark">#FF121216</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:navigationBarColor">#FF121216</item>
+    </style>
+    <color name="bg">#FF121216</color>
+    <color name="accent">#FFFF8A3D</color>
+    <color name="ok">#FF5BD48A</color>
+    <color name="bad">#FFFF5C5C</color>
+    <color name="dim">#FFA0A0AC</color>
+</resources>

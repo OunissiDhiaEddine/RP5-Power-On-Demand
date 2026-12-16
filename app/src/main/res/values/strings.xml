@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RP5 POD</string>
+    <string name="a11y_label">RP5 POD – app watcher</string>
+    <string name="a11y_desc">Detects which app is in front so its performance and fan profile can be applied. It only listens for app switches; it never reads screen content, never draws anything and sends nothing anywhere.</string>
+    <string name="tile_label">RP5 POD</string>
+    <string name="pick_app">Choose an app</string>
+</resources>

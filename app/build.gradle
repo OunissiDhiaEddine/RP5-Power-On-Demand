@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rp5.powerondemand'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.rp5.powerondemand'
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        // Public, project-wide key so every build (yours, CI, mine) can update the same install.
+        // Replace signing/release.jks with your own key if you prefer.
+        release {
+            storeFile rootProject.file('signing/release.jks')
+            storePassword 'rp5powerondemand'
+            keyAlias 'rp5pod'
+            keyPassword 'rp5powerondemand'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+
+    lint {
+        abortOnError false
+    }
+}
